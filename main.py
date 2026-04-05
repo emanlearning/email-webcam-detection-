@@ -2,12 +2,14 @@
 import cv2
 import time
 from emailing import send_email
+import glob
 
 video = cv2.VideoCapture(0)
 time.sleep(1)
 
 first_frame = None
 status_list = []
+count = 1
 
 while True:
     status = 0
@@ -31,7 +33,13 @@ while True:
         x, y, w, h = cv2.boundingRect(contour)
         rectangle = cv2.rectangle(frame, (x, y), (x+w, y+h), (0, 255, 0), 3)
         if rectangle.any():
-          status = 1
+            status = 1
+            cv2.imwrite(f"images/{count}.png", frame)
+            count += 1
+            image = glob.glob(f"images/*.png")
+            index = int(len(image) /2)
+            image_with_index = image[index]
+
 
     status_list.append(status)
     status_list = status_list[-2:]
