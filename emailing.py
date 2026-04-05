@@ -6,6 +6,7 @@ PASSWORD = "sjyq dslx spij hcir"
 RECEIVER = "g.eeman3742@gmail.com"
 
 def send_email(image_path):
+    print("sending email start")
     email_message = EmailMessage()
     email_message["subject"] = "Its new client"
     email_message.set_content("we just saw a new customer")
@@ -19,6 +20,7 @@ def send_email(image_path):
     gmail.login(SENDER, PASSWORD)
     gmail.sendmail(SENDER, RECEIVER, email_message.as_string())
     gmail.quit()
+    print("sending email end")
 
 if __name__ == "__main__":
     send_email(image_path="images/13.png")
