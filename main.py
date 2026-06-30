@@ -56,13 +56,13 @@ while True:
     status_list = status_list[-2:]
 
     if status_list[0] == 1 and status_list[1] == 0:
+        print("workedddddddddddddddd")
         email_thread = Thread(target=send_email, args=(image_with_object, ))
         email_thread.daemon = True
         clean_thread = Thread(target=clean_folder)
         clean_thread.daemon = True
 
         email_thread.start()
-
 
     cv2.imshow("video", frame)
 
@@ -72,4 +72,7 @@ while True:
         break
 
 video.release()
+time.sleep(8)
 clean_thread.start()
+time.sleep(3)
+cv2.destroyAllWindows()

@@ -23,4 +23,4 @@ def send_email(image_path):
     print("sending email end")
 
 if __name__ == "__main__":
-    send_email(image_path="images/13.png")
+    send_email(image_path="images/61.png")
