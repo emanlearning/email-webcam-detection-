@@ -1,9 +1,11 @@
 import smtplib
 from email.message import EmailMessage
 
-SENDER = "g.eeman3742@gmail.com"
-PASSWORD = "sjyq dslx spij hcir"
-RECEIVER = "g.eeman3742@gmail.com"
+# Your email
+SENDER = "X@gmail.com"
+# Your email app password
+PASSWORD = "xxxx xxxx xxxx xxxx"
+RECEIVER = "X@gmail.com"
 
 def send_email(image_path):
     print("sending email start")
